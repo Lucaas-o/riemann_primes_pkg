@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "riemann-primes"
+version = "0.1.0"
+description = "Paquete científico reproducible en Python 3.11+ para cribas de primos, conteo exacto y análisis de aproximaciones a pi(x)."
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26,<3.0",
+    "matplotlib>=3.8,<4.0",
+    "mpmath>=1.3,<2.0",
+]
+
+[project.optional-dependencies]
+speed = [
+    "numba>=0.59,<1.0",
+    "scipy>=1.12,<2.0",
+    "psutil>=5.9,<8.0",
+    "tqdm>=4.66,<5.0",
+]
+test = [
+    "pytest>=8.0,<9.0",
+    "sympy>=1.12,<2.0",
+]
+
+[project.scripts]
+riemann-primes = "riemann_primes.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["riemann_primes*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "slow: pruebas costosas en tiempo o memoria (excluir con -m 'not slow')",
+]
