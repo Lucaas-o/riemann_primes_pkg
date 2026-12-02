@@ -180,12 +180,12 @@ Puede generar un ejecutable independiente `dist\riemann-primes.exe` (empaquetand
 ## Glosario
 
 - **$\pi(x)$**: función contadora de primos; número de primos $p \le x$.
-- **$\operatorname{li}(x)$ y $\operatorname{Li}(x)$**: integral logarítmica $\operatorname{li}(x) = \int_0^x \frac{dt}{\ln t}$ (en valor principal para $x > 1$, igual a $\operatorname{Ei}(\ln x)$) y $\operatorname{Li}(x) = \operatorname{li}(x) - \operatorname{li}(2)$ (convención usada aquí para $\operatorname{Li}$).
-- **$R(x)$**: función contador de Riemann $R(x) = \sum_{n=1}^{\infty} \frac{\mu(n)}{n}\operatorname{li}(x^{1/n})$.
+- **${li}(x)$ y ${Li}(x)$**: integral logarítmica ${li}(x) = \int_0^x \frac{dt}{\ln t}$ (en valor principal para $x > 1$, igual a ${Ei}(\ln x)$) y ${Li}(x) = {li}(x) - {li}(2)$ (convención usada aquí para ${Li}$).
+- **$R(x)$**: función contador de Riemann $R(x) = \sum_{n=1}^{\infty} \frac{\mu(n)}{n}{li}(x^{1/n})$.
 - **$\zeta(s)$**: función zeta de Riemann para $s \in \mathbb{C}$, prolongada analíticamente a $\mathbb{C}\setminus\{1\}$.
-- **$\rho$**: cero no trivial de $\zeta(s)$ en la franja crítica $0 < \operatorname{Re}(\rho) < 1$.
+- **$\rho$**: cero no trivial de $\zeta(s)$ en la franja crítica $0 < {Re}(\rho) < 1$.
 - **$\psi(x)$**: segunda función de Chebyshev $\psi(x) = \sum_{p^k \le x} \ln p$.
-- **RH**: hipótesis de Riemann; todo cero no trivial de $\zeta(s)$ satisface $\operatorname{Re}(\rho) = 1/2$.
+- **RH**: hipótesis de Riemann; todo cero no trivial de $\zeta(s)$ satisface ${Re}(\rho) = 1/2$.
 
 ## Bibliografía
 
