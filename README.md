@@ -100,11 +100,37 @@ Si desea acelerar conteos grandes con el binario externo `primecount`, instálel
     ```
     *Advertencia de duración*: en Python puro (Meissel–Lehmer sin `primecount`) puede tardar **horas** y consumir varios GB de RAM; con `primecount` instalado en C++ suele completarse en pocos segundos. No se recomienda listar ni materializar $10^{12}$ primos.
 
+13. **Localizar ceros en la línea crítica con $Z(t)$ de Riemann–Siegel**:
+    ```bash
+    python -m riemann_primes siegel --t-min 1000 --t-max 1015 --step 0.1
+    ```
+    *Tiempo esperado: < 0.2 s | RAM esperada: < 40 MB.*
+
+14. **Analizar brechas entre primos y cota heurística de Cramér**:
+    ```bash
+    python -m riemann_primes gaps --limit 1e7
+    ```
+    *Tiempo esperado: ~0.5–2 s | RAM esperada: < 40 MB.*
+
+15. **Carrera de primos de Chebyshev ($\pi(x; 4, 3)$ vs $\pi(x; 4, 1)$)**:
+    ```bash
+    python -m riemann_primes race --limit 1e6
+    ```
+    *Tiempo esperado: ~0.1–0.4 s | RAM esperada: < 30 MB.*
+
+## Compilación de ejecutable ligero en Windows
+
+Puede generar un ejecutable independiente `dist\riemann-primes.exe` (empaquetando solo las dependencias base `numpy`, `matplotlib` y `mpmath`) mediante:
+
+```powershell
+.\scripts\build_exe.ps1
+```
+
 ## Tabla de complejidad temporal y espacial
 
 | Función / Módulo | Complejidad temporal | Complejidad espacial | Notas |
 | :--- | :--- | :--- | :--- |
-| `iter_primes` / `run_sieve` | $O(N \log\log N)$ | $O(\sqrt{N} + B)$ | Rueda mod 30; $B$ = tamaño de segmento |
+| `iter_primes` / `run_sieve` | $O(N \log\log N)$ | $O(\sqrt{N} + B)$ | Bitset empaquetado mod 30 + `numba` opcional; $B$ = bytes de segmento |
 | `count_pi_lucy` | $O(N^{3/4})$ | $O(\sqrt{N})$ | DP vectorizada con NumPy |
 | `count_pi_meissel_lehmer` | $\sim O(N^{2/3}/\log N)$ | $O(N^{1/2})$ | Con `phi(x, a)` y memoización |
 | `nth_prime` | $O(\log(n\log n)\cdot T_{\pi})$ | $O(\sqrt{p_n})$ | Búsqueda binaria sobre $\pi(x)$ |
@@ -112,6 +138,8 @@ Si desea acelerar conteos grandes con el binario externo `primecount`, instálel
 | `riemann_R` | $O(T \cdot M(d))$ | $O(d)$ | $T$ términos de la serie de Gram |
 | `chebyshev_psi_exact` | $O(x \log\log x)$ | $O(x)$ | Para $x$ moderado |
 | `explicit_psi_formula` | $O(K \cdot M(d))$ | $O(K + d)$ | $K$ ceros no triviales |
+| `riemann_siegel_Z_fast` | $O(\sqrt{t})$ | $O(\sqrt{t})$ | Fórmula asintótica de Riemann–Siegel ($t \ge 50$) |
+| `analyze_prime_gaps` / `chebyshev_prime_race` | $O(N \log\log N)$ | $O(\sqrt{N} + B)$ | Streaming sobre `iter_primes` |
 
 ## Límites de memoria y tiempo
 
@@ -138,3 +166,7 @@ Si desea acelerar conteos grandes con el binario externo `primecount`, instálel
 - Deléglise, M., & Rivat, J. (1996). *Computing $\pi(x)$: The Meissel, Lehmer, Lagarias, Miller, Odlyzko method*. Mathematics of Computation.
 - Gourdon, X. (2001). *Computation of zeros of the zeta function*.
 - Walisch, K. *primecount*: [https://github.com/kimwalisch/primecount](https://github.com/kimwalisch/primecount).
+
+## Documentación adicional y licencia
+- Desarrollo de fórmulas y convenciones: [docs/formulas.md](docs/formulas.md).
+- Licencia: MIT ([LICENSE](LICENSE)).
