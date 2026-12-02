@@ -6,19 +6,19 @@ $$\pi(x) = \sum_{p \le x} 1$$
 
 donde $p$ recorre los números primos menores o iguales que $x$.
 
-## 2. Integrales logarítmicas $\operatorname{li}(x)$ y $\operatorname{Li}(x)$
+## 2. Integrales logarítmicas $li(x)$ y $Li(x)$
 
 Para $x > 1$, la integral logarítmica no desplazada se define en valor principal de Cauchy como:
 
-$$\operatorname{li}(x) = \text{p.v.} \int_0^x \frac{dt}{\ln t} = \operatorname{Ei}(\ln x)$$
+$$li(x) = \text{p.v.} \int_0^x \frac{dt}{\ln t} = Ei(\ln x)$$
 
-y la integral logarítmica desplazada (convención usada en este paquete para $\operatorname{Li}$) es:
+y la integral logarítmica desplazada (convención usada en este paquete para $Li$) es:
 
-$$\operatorname{Li}(x) = \int_2^x \frac{dt}{\ln t} = \operatorname{li}(x) - \operatorname{li}(2)$$
+$$Li(x) = \int_2^x \frac{dt}{\ln t} = li(x) - li(2)$$
 
 ## 3. Función $R(x)$ de Riemann (serie de Gram)
 
-$$R(x) = \sum_{n=1}^{\infty} \frac{\mu(n)}{n} \operatorname{li}(x^{1/n})$$
+$$R(x) = \sum_{n=1}^{\infty} \frac{\mu(n)}{n} li(x^{1/n})$$
 
 donde $\mu(n)$ es la función de Möbius y $x^{1/n} = \exp\left(\frac{\ln x}{n}\right)$ se evalúa en aritmética de alta precisión (`mpmath`).
 
@@ -39,8 +39,8 @@ sumando por pares conjugados $\rho$ y $\overline{\rho}$ para obtener una aproxim
 ## 5. Teorema de los Números Primos, cota de Schoenfeld y Littlewood
 
 - **Convergencia de cocientes (PNT)**:
-  $$\lim_{x \to \infty} \frac{\pi(x)}{\operatorname{Li}(x)} = \lim_{x \to \infty} \frac{\pi(x)}{R(x)} = \lim_{x \to \infty} \frac{\pi(x)}{x / \ln x} = 1$$
-- **Diferencias absolutas**: $\pi(x) - \operatorname{Li}(x)$ **no** converge a $0$; oscila y cambia de signo infinitas veces (Littlewood, 1914).
+  $$\lim_{x \to \infty} \frac{\pi(x)}{Li(x)} = \lim_{x \to \infty} \frac{\pi(x)}{R(x)} = \lim_{x \to \infty} \frac{\pi(x)}{x / \ln x} = 1$$
+- **Diferencias absolutas**: $\pi(x) - Li(x)$ **no** converge a $0$; oscila y cambia de signo infinitas veces (Littlewood, 1914).
 - **Cota condicional de Schoenfeld (1976)**: bajo la Hipótesis de Riemann, para todo $x \ge 2657$:
-  $$|\pi(x) - \operatorname{li}(x)| < \frac{1}{8\pi} \sqrt{x} \ln x$$
+  $$|\pi(x) - li(x)| < \frac{1}{8\pi} \sqrt{x} \ln x$$
   Comprobar esta desigualdad en un rango finito es consistente con la RH, pero **no** la demuestra.
